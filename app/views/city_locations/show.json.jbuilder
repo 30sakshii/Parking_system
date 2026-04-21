@@ -1,0 +1,1 @@
+json.partial!  'sakshi', city_location: @location 
