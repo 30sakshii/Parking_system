@@ -5,10 +5,13 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # post '/city_locations', to: '/city_locations#create'
-  get '/city_locations', to: 'city_locations#index'
+  get '/cities', to: 'city_locations#index'
+  get 'cities/:city/locations', to: 'city_locations#location'
+  post '/city_locations', to: 'city_locations#create'
   get '/city_locations/:id', to: 'city_locations#show'
-  
+  put '/city_locations/:id', to: 'city_locations#update'
+  patch 'city_locations/:id', to: 'city_locations#deactivate'
+  # resources :city_locations
 
   # Defines the root path route ("/")
   # root "posts#index"
