@@ -1,4 +1,5 @@
 class CityLocation < ApplicationRecord
+    has_many :parkings, dependent: :destroy
 
     enum :status, { active: 0 , inactive: 1}
 

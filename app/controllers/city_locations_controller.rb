@@ -19,6 +19,15 @@ class CityLocationsController < ApplicationController
         render 'show' , status: :ok
     end
 
+    def bookings
+        @city = CityLocation.find(params[:id])
+
+        @bookings = Booking.joins(parking: :city_location).where(city_locations: { id: @city.id})
+
+        render json: @bookings
+    end
+    
+ 
     def create
         @location = CityLocation.new(city_location_params)
         if @location.save           

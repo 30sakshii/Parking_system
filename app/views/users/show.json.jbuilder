@@ -1,0 +1,1 @@
+json.extract! @user, :id, :user_name, :mob_no, :email, :vehicle_no 

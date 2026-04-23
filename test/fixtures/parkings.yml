@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  building_name: MyString
+  floor_name: MyString
+  vehicle_type: 1
+  status: 1
+  city_location: one
+
+two:
+  building_name: MyString
+  floor_name: MyString
+  vehicle_type: 1
+  status: 1
+  city_location: two
