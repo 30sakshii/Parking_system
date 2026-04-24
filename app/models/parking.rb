@@ -30,7 +30,7 @@ class Parking < ApplicationRecord
   end
 
   def price_per_day
-    car? ? car_price_per_day : bike_price_per_day
+    car? ? 100:50
   end
 
   def capacity

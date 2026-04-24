@@ -3,6 +3,7 @@ class ParkingsController < ApplicationController
   def index  
 
     @parkings = Parking.joins(:city_location).where(city_locations: {status: :active}).where(status: :active)
+    # @parkings = Parking.includes(:city_location).where(city_locations: {status: :active}).where(status: :active)
 
     if params[:city].present?
         @parkings = @parkings.where(city_locations: {city_name: params[:city]})

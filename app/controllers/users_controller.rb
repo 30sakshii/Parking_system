@@ -10,7 +10,7 @@ class UsersController < ApplicationController
         render 'show'
     end
 
-    def bookings
+    def show_bookings
         @user = User.find(params[:id])
         @bookings = @user.bookings 
 

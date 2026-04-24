@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   get '/users', to: 'users#index'
   get '/users/:id', to: 'users#show'
   patch '/users/:id', to: 'users#deactivate'
-  get '/users/:id/bookings', to: 'users#bookings'
+  get '/users/:id/bookings', to: 'users#show_bookings'
  
 
   get '/cities', to: 'city_locations#index'
@@ -30,7 +30,7 @@ Rails.application.routes.draw do
   post '/bookings', to: 'bookings#create'
   get '/bookings', to: 'bookings#index'
   get '/bookings/:id', to: 'bookings#show'
-  patch '/bookings/:id/confirm', to: 'bookings#confirm'
+  patch '/bookings/:id', to: 'bookings#confirm'
   patch '/bookings/:id/cancel', to: 'bookings#cancel'
   # Defines the root path route ("/")
   # root "posts#index"

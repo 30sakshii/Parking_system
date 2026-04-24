@@ -22,7 +22,7 @@ class CityLocationsController < ApplicationController
     def bookings
         @city = CityLocation.find(params[:id])
 
-        @bookings = Booking.joins(parking: :city_location).where(city_locations: { id: @city.id})
+        @bookings = Booking.includes(parking: :city_location).where(city_locations: { id: @city.id})
 
         render json: @bookings
     end

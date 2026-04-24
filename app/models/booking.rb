@@ -2,16 +2,18 @@ class Booking < ApplicationRecord
   belongs_to :parking
   belongs_to :user
 
-  enum :status, { pending: 0, booked: 1, cancelled: 3}
+  enum :status, { pending: 0, booked: 1, cancelled: 2}
 
   validates :start_date, presence: true, comparison: { greater_than: Date.today, message: " must be grater than todays date"}
   validates :end_date, presence: true, comparison: { greater_than: :start_date, message: "must be grater than start date"}
 
+  validate :vehicle_active_booking
+
   validate :check_parking
   validate :check_date
   validate :booking_within_7_days
-  validate :vehicle_active_booking
   validate :check_capacity
+  validate :vehicle_active_booking
   validate :check_user_valid
 
   def check_parking
@@ -34,8 +36,7 @@ class Booking < ApplicationRecord
 
   def vehicle_active_booking
 
-    existing = Booking.joins(:user).where(users: {vehicle_no: user.vehicle_no}).where(status: [:pending, :booked]).where("end_date >= ?", Date.today)
-
+    existing = Booking.includes(:user).where(users: {vehicle_no: user.vehicle_no}).where(status: [:pending, :booked]).where("end_date >= ?", Date.today)
     if existing.exists?
       errors.add(:base, "vehicle already has active bookings")
     end
@@ -66,7 +67,7 @@ class Booking < ApplicationRecord
     elsif days >= 7
       price = price * 0.9
     end
-
+    
     price.to_i
 
   end

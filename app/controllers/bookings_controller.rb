@@ -1,8 +1,13 @@
 class BookingsController < ApplicationController
 
     def index
-        @bookings = Booking.all
+        @bookings = Booking.includes(:user, :parking)
         render 'index'
+    end
+
+    def show
+        @booking = Booking.find(params[:id])
+        render 'show'
     end
 
     def create
@@ -16,9 +21,11 @@ class BookingsController < ApplicationController
 
     def confirm
         @booking = Booking.find(params[:id])
-        @booking.booked!
-
-        render json: { message: "Payment successful, booking confirmed" }
+        if @booking.booked!
+            render json: { message: "Payment successful, booking confirmed" }
+        else
+            render json: "Not succesfull"
+        end
     end
 
     def cancel
